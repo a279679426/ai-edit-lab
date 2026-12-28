@@ -1,6 +1,8 @@
 # AI 剪辑实验室
 
-**简体中文** · [English](README.en.md)
+**简体中文** · [English](README.en.md) · [项目详情](https://a279679426.github.io/ai-edit-lab.html)
+
+## Remotion 怎么让同一套字幕适配横屏和竖屏？
 
 把粗剪、字幕与分镜计划组合成 Remotion 工程。用同一套内容检查横版和竖版的字幕位置、镜头节奏与留白。
 

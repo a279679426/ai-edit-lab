@@ -1,6 +1,8 @@
 # AI Edit Lab
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/ai-edit-lab.html)
+
+## How do I adapt Remotion captions for landscape and portrait video?
 
 Combine a rough cut, subtitles and a shot plan in Remotion. Compare framing, caption placement and timing across landscape and portrait layouts.
 
