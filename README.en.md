@@ -24,6 +24,8 @@ Compare Demo01 with Demo01Vertical in Studio. For a new edit, fill out `plans/cu
 
 ## Usage notes
 
+Bundled src/index.jsx and its local imports into JS and CSS with esbuild. Third-party packages were external. No video was rendered.
+
 Media checks and rendering fail when files under `public/` are missing. Verify paths and caption timing before exporting a short test range.
 
 ## Files and resources
