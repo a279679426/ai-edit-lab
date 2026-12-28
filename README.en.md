@@ -1,17 +1,29 @@
-# ai-edit-lab
+# AI Edit Lab
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**AI video editing experiments and composition previews.**
+Combine a rough cut, subtitles and a shot plan in Remotion. Compare framing, caption placement and timing across landscape and portrait layouts.
 
-Start with the template preview and test a composition with your own source material.
+```mermaid
+flowchart LR
+  A["Rough cut and SRT"] --> B["Shot plan"] --> C["Composition"] --> D["Preview"] --> E["Export"]
+```
 
-## Getting started
+## Quick start
 
-Use the documented preview command after installing the project dependencies.
+Install Node.js, FFmpeg and Chrome. The project includes shot plans. Supply matching media for a complete preview.
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+```sh
+npm ci
+npm run studio
+```
 
-## Project entry point
+Compare Demo01 with Demo01Vertical in Studio. For a new edit, fill out `plans/custom.example.json` and use `npm run ingest` with a video containing audio, an SRT file and the shot plan.
 
-[package.json](package.json)
+## Usage notes
+
+Media checks and rendering fail when files under `public/` are missing. Verify paths and caption timing before exporting a short test range.
+
+## Files and resources
+
+[plans/custom.example.json](plans/custom.example.json) · [scripts/prepare.mjs](scripts/prepare.mjs) · [src/index.jsx](src/index.jsx) · [scripts/render.mjs](scripts/render.mjs) · [Detailed guide (Chinese)](GUIDE.zh-CN.md)

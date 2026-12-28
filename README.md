@@ -1,91 +1,29 @@
-# AI 剪辑实验室 / ai-edit-lab
+# AI 剪辑实验室
 
-简体中文 · [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
-**用模板预览验证 AI 视频剪辑素材和组合思路。**
+把粗剪、字幕与分镜计划组合成 Remotion 工程。用同一套内容检查横版和竖版的字幕位置、镜头节奏与留白。
 
-AI video editing experiments and composition previews.
-
-适合在生成实际成片前对照模板与配置。
-
-## 项目入口
-
-[package.json](package.json)
-
-## 当前范围
-
-代码和模板可用于本地测试。
-
----
-
-<!-- catalog-intro-end -->
-## AI 剪辑实验室
-
-两条配套示范，一套可换素材的 AI 教程剪辑模板。横版 1920×1080，竖版 1080×1920，均为 30 fps。示范画面和讲稿为原创，配音使用系统普通话合成语音。
-
-| 示范 | 讲什么 |
-| --- | --- |
-| 01 · 口播怎么交给 AI 包装 | 用剪辑前后对比开场，说明为什么先锁定粗剪和字幕，再用时间轴、步骤卡及局部放大组织画面。 |
-| 02 · 用一条粗剪走完工作流 | 演示剪映导出 MP4 和 SRT、按字幕排镜头、试听关键段、输出成片的顺序。 |
-
-成片在 [exports](exports/)，原始讲稿在 `plans/01.json`、`plans/02.json`。字幕和独立示范音轨在 `public/demo/`。
-
-## 两条参考片拆解
-
-| 参考片 | 观察到的做法 | 这套模板的用法 |
-| --- | --- | --- |
-| 《ai剪辑大概教学》00:00–00:12 | 人物、工具窗口、章节字卡连续切换，先展示结果再拆流程。 | 用「粗剪 / 包装后」对比打开话题，接着铺三步。 |
-| 《ai剪辑大概教学》00:30–00:47、01:02–01:16 | 用字块、波形和多轨时间轴，把字幕对时、画面入场画出来。 | 指针移动，字幕开口时高亮对应区间，显示正在讲的画面节点。 |
-| 《ai剪辑大概教学》01:22–01:47 | 用比喻图和连线回顾工具分工，最后回到口播判断。 | 收尾呈现一张可扫读的检查卡，提示下一步。 |
-| 《ai视频剪辑详情》00:19–00:51、01:05–01:24 | 解释为什么手工粗剪，再录屏展示干净 MP4 和 SRT 的导出。 | 两张文件卡分别说明视频和字幕的作用，讲到选项时做局部聚焦。 |
-| 《ai视频剪辑详情》01:27–01:49、01:49–02:27 | 从分镜表到包装，随后演示先看重点片段、再调整和导出。 | 用「字幕 → 画面」时间轴承接操作，结尾检查原声、同步和重点。 |
-
-视觉采用炭绿底、浅黄绿重点、淡紫标记。普通说明留在下方字幕，画面标题只保留当下要抓住的一句。步骤卡错峰进入，界面聚焦先给全貌再放大。竖版用上下布局，字幕向上留出平台操作区。
-
-## 开下一条
-
-1. 在剪映粗剪，保留需要的停顿。从同一条时间轴导出无压字的 MP4 和校对过的 UTF-8 SRT。需要演示界面时再准备自有录屏或截图。
-2. 复制 `plans/custom.example.json` 填分镜。每段填一句标题和一个视觉组件，用 `fromCue` 填该段开始的 SRT 序号（从 1 开始），也可以用 `at` 填秒数。首段从 0 秒开始。第 1、2、3、4 条只用于展示语法，片长由粗剪决定。
-3. 导入后在 Studio 预览。先看一个能代表风格的段落，核对字幕、重点和人声，再导出横版或竖版。
-
-当前电脑可双击 `打开模板预览.command`。换机器时安装 Node.js、FFmpeg 和可用的 Chrome，再在此目录执行 `npm ci`。Mac 如遇 npm 证书链错误，可使用 `npm --cafile=/etc/ssl/cert.pem ci`。
-
-```bash
-# 导入，当次项目名用小写字母、数字和连字符
-npm run ingest -- "/路径/粗剪.mp4" "/路径/字幕.srt" "plans/我的分镜.json" story-03
-
-# 打开工作台，在左侧切换到 Custom 或 CustomVertical
-npm run studio -- --props=exports/story-03.props.json
-
-# 只导几秒供检查
-npm run render -- Custom exports/story-03-preview.mp4 --props=exports/story-03.props.json --frames=0-149 --scale=0.5
-
-# 导出，横版用 Custom，竖版用 CustomVertical
-npm run render -- CustomVertical exports/story-03-竖版.mp4 --props=exports/story-03.props.json
+```mermaid
+flowchart LR
+  A["粗剪与字幕"] --> B["分镜计划"] --> C["构图预览"] --> D["短片检查"] --> E["导出"]
 ```
 
-`npm run ingest` 会复制或转码所选画面，保留粗剪的人声内容和节奏，并检查字幕重叠、超时和缺少的素材。输入视频要有音轨。成片分辨率跟随所选构图。重做一次可以使用新的项目名，旧项目仍可打开。
+## 快速开始
 
-### 组件
+准备 Node.js、FFmpeg 和 Chrome。仓库附带分镜配置，预览完整画面还需提供对应媒体。
 
-| `type` | 适用段落 |
-| --- | --- |
-| `cover` | 开场讲结果。用 `visual.file: "$source"` 和 `visual.mode: "presenter"` 接入粗剪的人物画面。 |
-| `compare` | 前后对比，示范版内置示意图。 |
-| `flow` | 讲因果或步骤。把每一步的词和说明填进 `items`。 |
-| `timeline` | 展示字幕和画面入场。默认按本段字幕依次点亮；每个条目也可用 `atCue` 指定本段内的字幕序号。 |
-| `focus` | 讲录屏中的操作。填 `visual.file` 指向截图或录屏、`keyword` 写要看的位置。 |
-| `intake` | 罗列交付文件或素材，推荐两张卡。 |
-| `recap` | 结尾检查、回顾或预告。 |
+```sh
+npm ci
+npm run studio
+```
 
-素材文件路径相对于分镜 JSON，也支持绝对路径。录屏可用 `visual.offset` 指定从第几秒开始。聚焦区用 `visual.target: [x, y, 宽, 高]`，数值为 0 到 1 的画框比例，前两项是中心点。真人画面可用 `visual.position: "center top"` 调整裁切位置。需要更换系列名或配色时，从 `src/episode.jsx` 的页眉和 `src/style.css` 顶部的颜色变量开始。
+在 Studio 选择 Demo01 和 Demo01Vertical 对比构图。制作新片时，按 `plans/custom.example.json` 填写分镜，使用 `npm run ingest` 导入带音轨的视频、SRT 和分镜文件。
 
-### 在剪映里继续剪
+## 使用说明
 
-剪映专业版的本地草稿里有 **AI剪辑实验室 · 02 实操模板（竖版）**。画面按五段剪开，配音和字幕各有一条轨道。动画组件本身在 Remotion 模板里修改。
+缺少 `public/` 中的媒体时，素材检查和渲染会失败。先检查文件路径与字幕时间，再导出短片段验证。
 
-[剪映分轨素材](exports/剪映分轨/)包括从 0 秒对齐的干净画面 MP4、示范配音 WAV 和字幕 SRT，导入同一条竖版时间轴即可重建。已经在当前剪映首页确认草稿出现，也检查了本地草稿的轨道和素材路径。剪映编辑区的打开和播放仍待验证。
+## 相关文件
 
-### 下次直接发给 Codex
-
-> 用此项目给我的粗剪 MP4 和同版 SRT 做一条 AI 教程。先读字幕，挑出开场结果、操作和总结对应的字幕序号，依据 `plans/custom.example.json` 写一份分镜。人物段用粗剪原声和画面，关键操作用我给的录屏，并标出观众应该看的位置。执行导入，预览关键段，检查说到关键词时画面是否跟上、字幕是否遮挡，再导出 1080×1920 成片。
+[plans/custom.example.json](plans/custom.example.json) · [scripts/prepare.mjs](scripts/prepare.mjs) · [src/index.jsx](src/index.jsx) · [scripts/render.mjs](scripts/render.mjs) · [详细使用说明](GUIDE.zh-CN.md)
