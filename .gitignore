@@ -1,0 +1,4 @@
+node_modules/
+public/user/
+exports/
+.DS_Store

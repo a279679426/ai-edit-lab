@@ -1,0 +1,10 @@
+{
+  "edition": "03",
+  "name": "我的下一条 AI 教程",
+  "scenes": [
+    {"type":"cover", "fromCue":1, "label":"开场", "title":["本期解决什么", "给出一个具体结果"], "visual":{"file":"$source","mode":"presenter"}},
+    {"type":"flow", "fromCue":2, "label":"步骤", "title":["两步讲清", "这个操作"], "items":[{"title":"准备素材","detail":"先核对版本"},{"title":"开始包装","detail":"再按时间配画面"}]},
+    {"type":"focus", "fromCue":3, "label":"操作示范", "title":["看这里", "找到关键选项"], "keyword":"重点按钮"},
+    {"type":"recap", "fromCue":4, "label":"回顾", "title":["记住这两点", "下一条接着讲"], "items":[{"title":"视频与字幕同一版","detail":"输入"},{"title":"先预览关键段","detail":"输出"}]}
+  ]
+}
